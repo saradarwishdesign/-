@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>رأيك يهمني</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#17322f;--a:#1f6f68;--on:#fff;--line:#b9cdc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10201e;--card:#182d2a;--ink:#e6f1ee;--a:#75c7bc;--on:#10201e;--line:#36544f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10201e;--card:#182d2a;--ink:#e6f1ee;--a:#75c7bc;--on:#10201e;--line:#36544f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Tajawal,sans-serif}
+main{max-width:620px;margin:auto;padding:24px 16px}h1{font:700 44px "Aref Ruqaa",serif;color:var(--a);margin:0}
+label{display:block;margin:22px 0}span{display:block;font-weight:700;margin-bottom:6px}
+textarea,input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+a,button{display:block;width:100%;text-align:center;font:700 18px Tajawal,sans-serif;padding:13px;border-radius:10px;border:1px solid var(--a);margin-top:10px;text-decoration:none;cursor:pointer}
+a{background:var(--a);color:var(--on)}button{background:none;color:var(--a)}</style></head><body><main>
+<h1>رأيك يهمني</h1><p>جاوب بصراحة، وبعدين دوس «ابعت على واتساب» ثم اضغط إرسال داخل واتساب.</p>
+<label><span>اسمك (اختياري)</span><input id="nm"></label><label><span>1. ما الانطباع الأول الذي تكوّن لديك عني؟ وهل حدث موقف غيّر انطباعك عني؟</span><textarea rows="3" data-n="1"></textarea></label><label><span>2. ما هي مميزاتي؟</span><textarea rows="3" data-n="2"></textarea></label><label><span>3. ما هي عيوبي؟ أو الصفات التي تراها في شخصيتي وتؤثر عليّ سلبًا، وتعتقد أنني بحاجة إلى تحسينها أو التخلص منها؟</span><textarea rows="3" data-n="3"></textarea></label><label><span>4. ما الصفات التي تتمنى أن أكتسبها أو أضيفها إلى شخصيتي، وترى أنها ستُحدث فرقًا إيجابيًا في حياتي؟</span><textarea rows="3" data-n="4"></textarea></label><label><span>5. هل هناك صفة في شخصيتي تجعل التعامل معي صعبًا أحيانًا؟ وما الذي تنصحني بالعمل عليه حتى تصبح علاقتنا أقرب وأفضل؟</span><textarea rows="3" data-n="5"></textarea></label><label><span>6. احكِ لي عن موقف إيجابي حدث بيننا وترك أثرًا في نفسك.</span><textarea rows="3" data-n="6"></textarea></label><label><span>7. احكِ لي عن موقف حدث بيننا وأزعجك أو ترك أثرًا سلبيًا لديك.</span><textarea rows="3" data-n="7"></textarea></label><label><span>8. بعيدًا عن مجال عملي أو دراستي، ما الوظيفة التي ترى أنها الأنسب لشخصيتي؟ ولماذا؟</span><textarea rows="3" data-n="8"></textarea></label><label><span>9. ما الصفة الجميلة التي أمتلكها وتتمنى أن تتعلمها مني؟</span><textarea rows="3" data-n="9"></textarea></label><label><span>10. ما نوع المساعدة أو الدعم الذي إذا احتجت إليه، سأكون أنا أول شخص تفكر في اللجوء إليه؟ ولماذا؟</span><textarea rows="3" data-n="10"></textarea></label><label><span>11. هل تراني شخصًا مؤثرًا في حياة الآخرين؟ وإذا لم يكن الأمر كذلك، فما الأثر الذي تعتقد أنني أستطيع تركه في حياة من حولي؟</span><textarea rows="3" data-n="11"></textarea></label><label><span>12. لو كنت لونًا، فأي لون سأكون من وجهة نظرك؟ ولماذا اخترت هذا اللون؟</span><textarea rows="3" data-n="12"></textarea></label><label><span>13. صِفني بكلمة واحدة.</span><textarea rows="3" data-n="13"></textarea></label>
+<a id="send" target="_blank" rel="noopener" href="https://wa.me/201065772413">ابعت على واتساب</a>
+<button id="copy" type="button">انسخ إجاباتي</button><p id="msg" role="status"></p></main>
+<script>
+const all=[...document.querySelectorAll('input,textarea')];
+all.forEach((e,i)=>{try{e.value=localStorage.getItem('q'+i)||''}catch(x){}});
+function text(){return 'رأيك يهمني\nالاسم: '+(nm.value||'بدون اسم')+all.slice(1).map(e=>'\n\n'+e.parentNode.firstChild.textContent+'\n'+(e.value||'-')).join('')}
+function up(){send.href='https://wa.me/201065772413?text='+encodeURIComponent(text())}
+document.addEventListener('input',()=>{all.forEach((e,i)=>{try{localStorage.setItem('q'+i,e.value)}catch(x){}});up()});up();
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(text());msg.textContent='اتنسخت. الصقها في واتساب.'}catch(x){msg.textContent='النسخ منفعش، استخدم زرار واتساب.'}};
+</script></body></html>
